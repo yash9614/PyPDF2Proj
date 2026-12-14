@@ -5,7 +5,8 @@ A simple Python tool to merge multiple PDF files into one using [PyPDF2](https:/
 Includes:
 - Core merger library
 - CLI driver program
-- Optional FastAPI web app for uploading and downloading merged PDFs
+- FastAPI web API
+- Polished Streamlit frontend (`streamlit_app.py`)
 - `templates.py` for documenting and scaffolding the folder structure
 
 ## Project Structure
@@ -16,9 +17,10 @@ graph TD
     B --> B1[merger.py<br/>core logic]
     B --> B2[cli.py<br/>driver]
     A --> C[app/main.py<br/>FastAPI]
-    A --> D[templates.py<br/>structure helper]
-    A --> E[samples/<br/>test PDFs]
-    A --> F[pyproject.toml]
+    A --> D[streamlit_app.py<br/>Streamlit UI]
+    A --> E[templates.py<br/>structure helper]
+    A --> F[samples/<br/>test PDFs]
+    A --> G[pyproject.toml]
 ```
 
 ## Installation
@@ -34,7 +36,7 @@ cd PyPDF2Proj
 uv pip install -e .
 
 # Or just the runtime deps
-uv pip install PyPDF2 fastapi uvicorn python-multipart
+uv pip install PyPDF2 fastapi uvicorn python-multipart streamlit
 ```
 
 For development samples you can also install `reportlab`.
@@ -50,6 +52,20 @@ PYTHONPATH=src python src/pdf_merger/cli.py samples/sample1.pdf samples/sample2.
 # Or if installed
 pdf-merger samples/*.pdf -o combined.pdf
 ```
+
+### Streamlit UI (recommended for interactive use)
+
+```bash
+streamlit run streamlit_app.py
+```
+
+Features:
+- Multi-file upload with page-count preview
+- Drag-free reordering (↑ / ↓ buttons)
+- Live total page count
+- One-click merge + download
+- Clear-all and error handling
+- Runs entirely in memory
 
 ### FastAPI Web App
 

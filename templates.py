@@ -18,10 +18,10 @@ STRUCTURE = {
     ],
     "app": [
         "main.py",
-        "templates/index.html",  # optional UI
     ],
-    "samples": [],  # place test PDFs here
+    "samples": [],
     "tests": [],
+    # streamlit_app.py lives at project root
 }
 
 
@@ -49,6 +49,7 @@ def print_structure() -> None:
     print("  pyproject.toml")
     print("  README.md")
     print("  .gitignore")
+    print("  streamlit_app.py")
 
 
 if __name__ == "__main__":
